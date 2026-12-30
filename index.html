@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forma — Documents that feel crafted</title>
+    <meta
+      name="description"
+      content="Forma is a calm, tactile document creation, daily notes, and instant web-publishing workspace inspired by modern paper craft."
+    />
+    <meta property="og:title" content="Forma — Documents that feel crafted" />
+    <meta
+      property="og:description"
+      content="Create layered documents, calm daily notes, and instantly published web pages with tactile typography."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body id="top">
+    <!-- Floating Pill Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-pill">
+        <a href="#top" class="brand-link" aria-label="Forma home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="8" fill="#161615" />
+            <path
+              d="M10.5 7C9.67157 7 9 7.67157 9 8.5V23.5C9 24.3284 9.67157 25 10.5 25H21.5C22.3284 25 23 24.3284 23 23.5V12.2L17.8 7H10.5Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M17.8 7V11.2C17.8 11.7523 18.2477 12.2 18.8 12.2H23L17.8 7Z"
+              fill="#E6E3DC"
+            />
+            <path
+              d="M12.5 13H17.2V14.9H14.5V16.7H18.4V18.6H14.5V22H12.5V13Z"
+              fill="#161615"
+            />
+          </svg>
+          <span class="brand-wordmark">Forma</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#daily-notes" class="nav-link">Daily Notes</a>
+          <a href="#templates" class="nav-link">Templates</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn-ghost" id="header-signin-btn">Sign in</button>
+          <button type="button" class="btn-primary btn-sm" id="header-try-btn">Try Forma</button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="8" x2="20" y2="8" />
+              <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Floating Drawer -->
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#daily-notes" class="mobile-nav-link">Daily Notes</a>
+        <a href="#templates" class="mobile-nav-link">Templates</a>
+        <a href="#pricing" class="mobile-nav-link">Pricing</a>
+        <div class="mobile-drawer-divider"></div>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn-secondary" data-open-demo="signin" data-plan="Free">
+            Sign in
+          </button>
+          <button type="button" class="btn-primary" data-open-demo="try" data-plan="Free">
+            Try Forma
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero + Live Interactive Document Canvas -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-copy">
+            <span class="eyebrow-pill reveal">Tactile documents · Web publishing</span>
+            <h1 class="hero-title reveal">Documents that feel crafted.</h1>
+            <p class="hero-subtitle reveal">
+              Compose layered pages, structure calm daily notes, and publish polished
+              links with one click—designed with the warmth of real paper.
+            </p>
+            <div class="hero-ctas reveal">
+              <button type="button" class="btn-primary btn-lg" id="hero-start-btn">
+                Start writing free
+              </button>
+              <a href="#templates" class="btn-secondary btn-lg">Explore templates</a>
+            </div>
+          </div>
+
+          <!-- Floating Style Toolbar -->
+          <div class="canvas-shell reveal" id="canvas-shell">
+            <div class="canvas-toolbar-wrap">
+              <div class="canvas-toolbar" id="canvas-toolbar" role="toolbar" aria-label="Document style controls">
+                <div class="toolbar-group" role="group" aria-label="Canvas theme">
+                  <button type="button" class="theme-pill is-active" data-theme-btn="paper" aria-pressed="true">
+                    <span class="theme-dot theme-dot--paper" aria-hidden="true"></span>
+                    Paper
+                  </button>
+                  <button type="button" class="theme-pill" data-theme-btn="sand" aria-pressed="false">
+                    <span class="theme-dot theme-dot--sand" aria-hidden="true"></span>
+                    Sand
+                  </button>
+                  <button type="button" class="theme-pill" data-theme-btn="editorial" aria-pressed="false">
+                    <span class="theme-dot theme-dot--editorial" aria-hidden="true"></span>
+                    Editorial
+                  </button>
+                  <button type="button" class="theme-pill" data-theme-btn="midnight" aria-pressed="false">
+                    <span class="theme-dot theme-dot--midnight" aria-hidden="true"></span>
+                    Midnight
+                  </button>
+                </div>
+
+                <span class="toolbar-sep" aria-hidden="true"></span>
+
+                <div class="toolbar-group" role="group" aria-label="Cover image controls">
+                  <button type="button" class="tool-pill" id="cover-cycle-btn" title="Cycle cover image">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" />
+                    </svg>
+                    <span id="cover-cycle-label">Stoneware &amp; Light</span>
+                  </button>
+                  <button type="button" class="tool-pill" id="cover-toggle-btn" aria-pressed="true">
+                    Hide cover
+                  </button>
+                </div>
+
+                <span class="toolbar-sep" aria-hidden="true"></span>
+
+                <div class="toolbar-group">
+                  <button
+                    type="button"
+                    class="tool-pill tool-pill--publish"
+                    id="publish-btn"
+                    aria-expanded="false"
+                    aria-controls="publish-popover"
+                  >
+                    <span class="publish-indicator" aria-hidden="true"></span>
+                    Publish
+                  </button>
+                </div>
+              </div>
+
+              <!-- Publish Popover (anchored outside horizontal scroll strip for unclipped display) -->
+              <div class="publish-popover" id="publish-popover" role="dialog" aria-label="Publish document settings" hidden>
+                <div class="popover-head">
+                  <div>
+                    <p class="popover-title">Share to the web</p>
+                    <p class="popover-sub">Public read-only link on forma.page</p>
+                  </div>
+                  <label class="switch" aria-label="Toggle public web link">
+                    <input type="checkbox" id="publish-switch" checked />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="popover-url-row">
+                  <span class="popover-url tabular-nums" id="publish-url">forma.page/studio-launch</span>
+                  <button type="button" class="btn-copy" id="copy-link-btn">Copy link</button>
+                </div>
+                <div class="popover-meta">
+                  <span class="popover-status-badge" id="popover-status-text">Live · Search indexing off</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Interactive Document Window -->
+            <article class="doc-window" id="forma-canvas" data-theme="paper" aria-label="Interactive Forma document editor">
+              <div class="doc-chrome">
+                <div class="doc-chrome-left">
+                  <span class="window-dots" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span class="doc-breadcrumb" id="doc-breadcrumb">Workspace / Project Brief</span>
+                </div>
+                <div class="doc-chrome-right">
+                  <span class="doc-published-badge" id="doc-published-badge" hidden>
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    Published
+                  </span>
+                  <span class="doc-save-status" id="doc-save-status">Saved locally</span>
+                </div>
+              </div>
+
+              <div class="doc-cover-wrap" id="doc-cover-wrap">
+                <img
+                  id="doc-cover-img"
+                  src="./images/cover-linen.jpg"
+                  alt="Collection of matte cream and earthy glazed ceramic vessels arranged on a pale shelf against an off-white wall"
+                  width="1440"
+                  height="810"
+                />
+                <span class="doc-cover-caption" id="doc-cover-caption">Stoneware &amp; Light</span>
+              </div>
+
+              <div class="doc-stage">
+                <!-- Parent Document View -->
+                <div class="doc-view" id="doc-main-view">
+                  <div class="doc-meta-row">
+                    <span class="doc-tag" id="doc-category-tag">Project Brief</span>
+                    <span class="doc-meta-sep" aria-hidden="true">·</span>
+                    <span class="doc-updated tabular-nums" id="doc-updated-label">Updated just now</span>
+                    <span class="doc-edit-hint">Click title to edit</span>
+                  </div>
+
+                  <h2
+                    class="doc-title"
+                    id="doc-title"
+                    contenteditable="true"
+                    spellcheck="false"
+                    role="textbox"
+                    aria-multiline="false"
+                    aria-label="Editable document title"
+                  >Studio Launch — Q2 Identity &amp; Web</h2>
+
+                  <p class="doc-lead" id="doc-lead">
+                    A unified direction for our Q2 brand refresh, editorial system, and marketing site. Everything here is ready to share as a living page before kickoff.
+                  </p>
+
+                  <aside class="doc-callout" id="doc-callout" aria-label="Document callout">
+                    <span class="callout-label" id="doc-callout-label">Editorial note</span>
+                    <p class="callout-text" id="doc-callout-text">
+                      Keep every screen calm and scannable—generous margins, clear typographic hierarchy, and zero decorative clutter.
+                    </p>
+                  </aside>
+
+                  <div class="doc-checklist-block">
+                    <div class="checklist-header">
+                      <span class="checklist-heading">Launch checklist</span>
+                      <span class="checklist-progress-text tabular-nums" id="checklist-progress-text">2 of 5 completed</span>
+                    </div>
+                    <div class="progress-track" aria-hidden="true">
+                      <div class="progress-fill" id="checklist-progress-fill" style="width: 40%;"></div>
+                    </div>
+                    <ul class="doc-checklist" id="doc-checklist"></ul>
+                  </div>
+
+                  <!-- Tactile Nested Sub-Page Card -->
+                  <button type="button" class="subpage-card" id="subpage-card-trigger">
+                    <div class="subpage-thumb-wrap">
+                      <img
+                        id="subpage-card-thumb"
+                        src="./images/cover-architecture.jpg"
+                        alt=""
+                        width="160"
+                        height="90"
+                      />
+                    </div>
+                    <div class="subpage-card-body">
+                      <span class="subpage-card-title" id="subpage-card-title">Q2 Visual Direction</span>
+                      <span class="subpage-card-meta tabular-nums" id="subpage-card-meta">3 blocks · Nested page</span>
+                    </div>
+                    <span class="subpage-card-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <!-- Nested Sub-Page View -->
+                <div class="doc-view doc-view--subpage" id="doc-subpage-view" hidden>
+                  <div class="subpage-nav">
+                    <button type="button" class="subpage-back-btn" id="subpage-back-btn">
+                      ← Back to document
+                    </button>
+                    <span class="subpage-parent-chip" id="subpage-parent-chip">Studio Launch</span>
+                  </div>
+
+                  <h2 class="doc-title doc-title--sub" id="subpage-title">Q2 Visual Direction</h2>
+                  <p class="doc-lead" id="subpage-intro"></p>
+
+                  <div class="subpage-blocks" id="subpage-blocks"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Daily Notes Strip -->
+      <section class="section daily-section" id="daily-notes">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Daily Notes</span>
+            <h2 class="section-title">Your day, structured calmly.</h2>
+            <p class="section-subtitle">
+              Every morning opens a fresh dated sheet connected to your ongoing briefs—check off tasks, capture focus, and jump straight back into linked documents.
+            </p>
+          </div>
+
+          <div class="daily-workspace reveal">
+            <div class="daily-strip" id="daily-strip" role="tablist" aria-label="Weekly daily notes"></div>
+
+            <div class="daily-card" id="daily-card" role="tabpanel" aria-live="polite">
+              <div class="daily-card-head">
+                <div>
+                  <div class="daily-date-row">
+                    <h3 class="daily-date-title" id="daily-date-title">Wednesday, May 30</h3>
+                    <span class="today-pill" id="daily-today-pill">Today</span>
+                  </div>
+                  <p class="daily-focus" id="daily-focus"></p>
+                </div>
+                <span class="daily-progress-pill tabular-nums" id="daily-progress-pill">2 / 4 done</span>
+              </div>
+
+              <div class="daily-card-grid">
+                <div class="daily-agenda-col">
+                  <h4 class="daily-col-label">Agenda</h4>
+                  <ul class="daily-tasks" id="daily-tasks"></ul>
+                </div>
+                <div class="daily-links-col">
+                  <h4 class="daily-col-label">Linked documents</h4>
+                  <div class="daily-links" id="daily-links"></div>
+                  <p class="daily-links-note">Click any linked chip to load that document into the editor above.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tactile Asymmetric Bento Grid -->
+      <section class="section bento-section" id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Building Blocks</span>
+            <h2 class="section-title">Designed down to every block.</h2>
+            <p class="section-subtitle">
+              Small structural decisions—layered cards, calm typography presets, effortless links—make writing feel noticeably lighter.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Card 1 (7 cols) — Cards Inside Pages -->
+            <article class="bento-card bento-card--wide bento-card--white reveal">
+              <div class="bento-copy">
+                <h3 class="bento-title">Cards inside pages</h3>
+                <p class="bento-text">
+                  Tuck visual briefs, research boards, and approvals into tactile sub-pages without burying your reader under endless scroll.
+                </p>
+              </div>
+              <div class="nested-stack" id="nested-stack" aria-label="Interactive nested card stack">
+                <button type="button" class="stack-card stack-card--back" data-stack-card="0">
+                  <span class="stack-label">03 · Reference Archive</span>
+                  <span class="stack-title">Spring Material Studies</span>
+                  <span class="stack-meta tabular-nums">6 blocks · Updated Tue</span>
+                </button>
+                <button type="button" class="stack-card stack-card--mid" data-stack-card="1">
+                  <span class="stack-label">02 · Design System</span>
+                  <span class="stack-title">Typography &amp; Hairlines</span>
+                  <span class="stack-meta tabular-nums">4 blocks · Updated Wed</span>
+                </button>
+                <button type="button" class="stack-card stack-card--front is-selected" data-stack-card="2">
+                  <span class="stack-label">01 · Active Sub-page</span>
+                  <span class="stack-title">Q2 Visual Direction</span>
+                  <span class="stack-meta tabular-nums">3 blocks · Ready for review</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2 (5 cols) — Instant Styling -->
+            <article class="bento-card bento-card--narrow bento-card--sand reveal">
+              <div class="bento-top-row">
+                <h3 class="bento-title">Instant styling</h3>
+                <div class="segmented-mini" role="group" aria-label="Preview spacing density">
+                  <button type="button" class="seg-btn" data-density-btn="compact" aria-pressed="false">Compact</button>
+                  <button type="button" class="seg-btn is-active" data-density-btn="airy" aria-pressed="true">Airy</button>
+                </div>
+              </div>
+              <p class="bento-text">
+                Toggle pacing in one click so quick stand-up notes stay crisp and long-form memos breathe comfortably.
+              </p>
+              <div class="mini-doc-preview" id="mini-doc-preview" data-density="airy">
+                <span class="mini-doc-kicker">Design Memo</span>
+                <h4 class="mini-doc-heading">Paper rhythm &amp; quiet margins</h4>
+                <p class="mini-doc-line">
+                  Generous vertical spacing turns rough project bullet points into pages teams genuinely enjoy reading.
+                </p>
+                <div class="mini-doc-rows">
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 (5 cols) — Connected Backlinks -->
+            <article class="bento-card bento-card--narrow bento-card--sand reveal">
+              <div class="bento-copy">
+                <h3 class="bento-title">Connected backlinks</h3>
+                <p class="bento-text">
+                  Mention any note once and Forma quietly maps related threads across your entire studio archive.
+                </p>
+              </div>
+              <div class="backlink-chips" id="backlink-chips" role="tablist" aria-label="Backlink notes"></div>
+              <div class="backlink-preview" id="backlink-preview" role="tabpanel">
+                <div class="backlink-meta-row">
+                  <span class="backlink-title" id="backlink-title">Q2 Launch</span>
+                  <span class="backlink-count tabular-nums" id="backlink-count">6 mentions</span>
+                </div>
+                <p class="backlink-excerpt" id="backlink-excerpt"></p>
+                <div class="backlink-connected" id="backlink-connected"></div>
+              </div>
+            </article>
+
+            <!-- Card 4 (7 cols) — One-Click Web Publishing -->
+            <article class="bento-card bento-card--wide bento-card--white reveal">
+              <div class="bento-top-row">
+                <div>
+                  <h3 class="bento-title">One-click web publishing</h3>
+                  <p class="bento-text">
+                    Turn any private draft into a serene, responsive web page with automatic dark-mode reading support.
+                  </p>
+                </div>
+                <div class="segmented-mini" role="group" aria-label="Published reader appearance">
+                  <button type="button" class="seg-btn is-active" data-reader-btn="light" aria-pressed="true">Light</button>
+                  <button type="button" class="seg-btn" data-reader-btn="dark" aria-pressed="false">Dark</button>
+                </div>
+              </div>
+              <div class="mini-browser" id="mini-browser" data-reader="light">
+                <div class="mini-browser-bar">
+                  <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="mini-browser-url tabular-nums">forma.page/editorial-notes</span>
+                  <span class="mini-live-pill">Live</span>
+                </div>
+                <div class="mini-browser-body">
+                  <span class="mini-pub-eyebrow">Published · Updated 4m ago</span>
+                  <h4 class="mini-pub-title">Principles for calmer software writing</h4>
+                  <p class="mini-pub-copy">
+                    Good documentation reads like a well-typeset pamphlet—clear headings, honest status updates, and room for the eye to rest between decisions.
+                  </p>
+                  <div class="mini-pub-meta">
+                    <span>4 min read</span>
+                    <span>·</span>
+                    <span>Shared with link</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Template Showcase -->
+      <section class="section templates-section" id="templates">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Templates</span>
+            <h2 class="section-title">Start from a composed page.</h2>
+            <p class="section-subtitle">
+              Choose a curated layout below and load its full cover, structure, and nested sub-page directly into the interactive editor.
+            </p>
+          </div>
+
+          <div class="template-tabs" id="template-tabs" role="tablist" aria-label="Document templates"></div>
+
+          <div class="template-preview reveal" id="template-preview" role="tabpanel">
+            <div class="template-cover-col">
+              <div class="template-cover-frame">
+                <img
+                  id="template-cover-img"
+                  src="./images/cover-linen.jpg"
+                  alt=""
+                  width="1440"
+                  height="810"
+                />
+                <span class="template-reading-badge tabular-nums" id="template-reading-time">4 min read</span>
+              </div>
+            </div>
+            <div class="template-info-col">
+              <div class="template-meta-line">
+                <span class="doc-tag" id="template-category">Product &amp; Brand</span>
+                <span class="template-meta-text tabular-nums" id="template-block-count">8 blocks</span>
+              </div>
+              <h3 class="template-title" id="template-title">Project Brief</h3>
+              <p class="template-summary" id="template-summary"></p>
+
+              <ul class="template-outline" id="template-outline"></ul>
+
+              <div class="template-callout">
+                <p id="template-callout-text"></p>
+              </div>
+
+              <div class="template-actions">
+                <button type="button" class="btn-primary" id="load-template-btn">
+                  Load into editor ↑
+                </button>
+                <span class="template-theme-note" id="template-theme-note">Uses Paper theme</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section class="section pricing-section" id="pricing">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <span class="section-kicker">Pricing</span>
+            <h2 class="section-title">Simple, transparent plans.</h2>
+            <p class="section-subtitle">
+              Start free for personal documents. Upgrade whenever you want custom covers, unlimited publishing, and shared workspaces.
+            </p>
+            <div class="billing-toggle" id="billing-toggle" role="group" aria-label="Billing interval">
+              <button type="button" class="billing-btn is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" class="billing-btn" data-billing="yearly" aria-pressed="false">
+                Yearly
+                <span class="save-badge">Save 20%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pricing-grid" id="pricing-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Warm Minimalist 4-Column Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="#top" class="brand-link" aria-label="Forma home">
+              <svg
+                class="brand-mark"
+                width="26"
+                height="26"
+                viewBox="0 0 32 32"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect width="32" height="32" rx="8" fill="#161615" />
+                <path
+                  d="M10.5 7C9.67157 7 9 7.67157 9 8.5V23.5C9 24.3284 9.67157 25 10.5 25H21.5C22.3284 25 23 24.3284 23 23.5V12.2L17.8 7H10.5Z"
+                  fill="#FFFFFF"
+                />
+                <path
+                  d="M17.8 7V11.2C17.8 11.7523 18.2477 12.2 18.8 12.2H23L17.8 7Z"
+                  fill="#E6E3DC"
+                />
+                <path
+                  d="M12.5 13H17.2V14.9H14.5V16.7H18.4V18.6H14.5V22H12.5V13Z"
+                  fill="#161615"
+                />
+              </svg>
+              <span class="brand-wordmark">Forma</span>
+            </a>
+            <p class="footer-tagline">
+              Thoughtful documents, calm daily notes, and instant web publishing crafted for clarity.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Product</h4>
+            <ul class="footer-links">
+              <li><a href="#canvas-shell">Interactive Editor</a></li>
+              <li><a href="#daily-notes">Daily Notes</a></li>
+              <li><a href="#features">Nested Blocks</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Templates</h4>
+            <ul class="footer-links">
+              <li><button type="button" class="footer-link-btn" data-footer-template="project-brief">Project Brief</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-template="client-proposal">Client Proposal</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-template="travel-guide">Travel Guide</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-template="reading-list">Reading List</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Studio</h4>
+            <ul class="footer-links">
+              <li><button type="button" class="footer-link-btn" data-open-demo="try" data-plan="Free">Request Demo</button></li>
+              <li><button type="button" class="footer-link-btn" data-open-demo="signin" data-plan="Free">Sign in</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-toast="Export formats include PDF, Markdown, and clean static HTML.">Export Guide</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-toast="Forma stores demo edits locally inside your browser.">Local Storage</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-disclaimer">
+            Portfolio Concept — inspired by tactile document tools. Built exclusively for demonstration.
+          </p>
+          <span class="footer-copy tabular-nums">© 2026 Forma Demo</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Portfolio Demo Access Modal (Zero payment / card inputs) -->
+    <div class="modal-backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+      <div class="modal-panel">
+        <button type="button" class="modal-close" id="demo-modal-close" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
+        <div id="demo-modal-form-view">
+          <span class="modal-plan-badge" id="demo-modal-plan">Free Plan · Demo Access</span>
+          <h3 class="modal-title" id="demo-modal-title">Open your Forma workspace</h3>
+          <p class="modal-sub">
+            Preview workspace creation locally in your browser. No account verification or payment details are collected.
+          </p>
+
+          <form id="demo-access-form" class="modal-form" novalidate>
+            <div class="field-group">
+              <label for="demo-workspace-input" class="field-label">Workspace name</label>
+              <input
+                type="text"
+                id="demo-workspace-input"
+                name="workspace"
+                class="field-input"
+                placeholder="Northline Studio"
+                required
+                autocomplete="organization"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="demo-email-input" class="field-label">Work email</label>
+              <input
+                type="email"
+                id="demo-email-input"
+                name="email"
+                class="field-input"
+                placeholder="alex@northline.studio"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Primary use</span>
+              <div class="use-pills" role="radiogroup" aria-label="Primary use">
+                <button type="button" class="use-pill is-active" data-use="Writing & briefs" aria-pressed="true">Writing &amp; briefs</button>
+                <button type="button" class="use-pill" data-use="Daily notes" aria-pressed="false">Daily notes</button>
+                <button type="button" class="use-pill" data-use="Publishing" aria-pressed="false">Publishing</button>
+              </div>
+            </div>
+
+            <p class="form-error" id="demo-form-error" hidden></p>
+
+            <button type="submit" class="btn-primary btn-full" id="demo-submit-btn">
+              Continue to demo workspace
+            </button>
+            <p class="modal-note">Stored locally in this browser only · Portfolio concept</p>
+          </form>
+        </div>
+
+        <div id="demo-modal-success" class="modal-success" hidden>
+          <span class="success-icon" aria-hidden="true">✓</span>
+          <h3 class="modal-title">Workspace ready</h3>
+          <p class="modal-sub" id="demo-success-text"></p>
+          <div class="success-actions">
+            <button type="button" class="btn-primary" id="demo-done-btn">Start writing</button>
+            <button type="button" class="btn-secondary" id="demo-reset-btn">Reset demo profile</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>
